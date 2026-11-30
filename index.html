@@ -144,6 +144,7 @@ details p{padding:0 20px 18px;color:var(--muted)}
 form{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
 form .btn{width:100%;margin-top:18px}
 .msg-ok{color:#7ddc8c;margin-top:10px;font-size:14px}
+.msg-error{color:#ff8b8b}
 
 footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:14px;text-align:center}
 
@@ -373,9 +374,9 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
     <input id="faddr" required placeholder="Город, улица, дом, квартира">
     <label for="fmsg">Комментарий</label>
     <textarea id="fmsg" rows="3" placeholder="Размеры, пожелания"></textarea>
-    <button class="btn" type="submit">Отправить по SMS</button>
+    <button class="btn" id="submitRequest" type="submit">Отправить заявку</button>
     <a class="btn ghost" href="tel:+79610643939" style="width:100%;text-align:center;margin-top:10px">Или позвонить: 8-961-064-39-39</a>
-    <p class="msg-ok hidden" id="ok">Открылось сообщение с вашей заявкой. Нажмите «Отправить».</p>
+    <p class="msg-ok hidden" id="ok" role="status" aria-live="polite"></p>
    </form>
   </div>
  </div>
@@ -565,13 +566,50 @@ document.getElementById('maxbtn').addEventListener('click',e=>{
   document.getElementById('maxhint').classList.remove('hidden');
 });
 
-/* ===== форма: отправка по SMS ===== */
-document.getElementById('form').addEventListener('submit',e=>{
+/* ===== форма: отправка заявки на сервер, затем в MAX и на почту ===== */
+document.getElementById('form').addEventListener('submit', async e => {
   e.preventDefault();
-  const txt='Заявка на замер.\nИмя: '+fname.value+'\nТелефон: '+fphone.value+
-    '\nИнтересует: '+fserv.value+'\nАдрес: '+faddr.value+'\nКомментарий: '+fmsg.value;
-  location.href='sms:+79610643939?body='+encodeURIComponent(txt);
-  document.getElementById('ok').classList.remove('hidden');
+
+  const form = e.currentTarget;
+  const submitButton = document.getElementById('submitRequest');
+  const notice = document.getElementById('ok');
+  const payload = {
+    name: document.getElementById('fname').value.trim(),
+    phone: document.getElementById('fphone').value.trim(),
+    service: document.getElementById('fserv').value,
+    address: document.getElementById('faddr').value.trim(),
+    comment: document.getElementById('fmsg').value.trim()
+  };
+
+  notice.classList.add('hidden');
+  notice.classList.remove('msg-error');
+  notice.textContent = '';
+  submitButton.disabled = true;
+  submitButton.textContent = 'Отправляем…';
+
+  try {
+    const response = await fetch('https://blik-requests-api.onrender.com/api/requests', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    const result = await response.json().catch(() => ({}));
+
+    if (!response.ok || !result.ok) {
+      throw new Error(result.error || 'Не удалось отправить заявку. Попробуйте ещё раз или позвоните нам.');
+    }
+
+    notice.textContent = 'Спасибо! Заявка отправлена. Мы скоро с вами свяжемся.';
+    notice.classList.remove('hidden');
+    form.reset();
+  } catch (error) {
+    notice.textContent = error.message || 'Ошибка отправки. Проверьте подключение к интернету и попробуйте ещё раз.';
+    notice.classList.add('msg-error');
+    notice.classList.remove('hidden');
+  } finally {
+    submitButton.disabled = false;
+    submitButton.textContent = 'Отправить заявку';
+  }
 });
 
 /* ===== меню, кнопка вверх, появление ===== */
