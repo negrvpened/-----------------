@@ -125,7 +125,7 @@ const SERVICE_CATEGORIES = {
   fences: { title: "Заборы", services: ["Забор из профлиста", "Изготовление забора", "Установка забора под ключ"] },
   ac: { title: "Кондиционеры", services: ["Продажа сплит-систем", "Монтаж кондиционера", "Чистка кондиционера", "Ремонт кондиционера", "Заправка кондиционера"] },
   partitions: { title: "Межкомнатные перегородки", services: ["Подбор перегородок", "Расчёт стоимости и заказ"] },
-  extras: { title: "Другие услуги", services: ["Рольставни", "Москитные сетки", "Отделка откосов", "Замер и консультация"] }
+  extras: { title: "Другие услуги", services: ["Рольставни", "Москитные сетки", "Отделка откосов"] }
 };
 
 const MAIN_BUTTONS = [
@@ -137,6 +137,7 @@ const MAIN_BUTTONS = [
   [{ type: "callback", text: "Заборы", payload: "category:fences" }],
   [{ type: "callback", text: "Кондиционеры", payload: "category:ac" }],
   [{ type: "callback", text: "Межкомнатные перегородки", payload: "category:partitions" }],
+  [{ type: "callback", text: "Замер и консультация", payload: "service:direct:measure" }],
   [{ type: "callback", text: "Другие услуги", payload: "category:extras" }]
 ];
 
@@ -252,6 +253,17 @@ async function handleMaxUpdate(update) {
     }
     if (payload.startsWith("category:")) {
       return showCategoryServices(userId, payload.slice("category:".length));
+    }
+    if (payload === "service:direct:measure") {
+      const service = "Замер и консультация";
+      if (pool && databaseStatus === "ready") {
+        await pool.query(
+          "INSERT INTO bot_sessions (user_id, selected_service, updated_at) VALUES ($1, $2, NOW()) ON CONFLICT (user_id) DO UPDATE SET selected_service = EXCLUDED.selected_service, updated_at = NOW()",
+          [String(userId), service]
+        );
+      }
+      return sendBotMessage(userId,
+        "Вы выбрали: " + service + ".\\n\\nЧтобы оформить заявку, одним сообщением напишите ваше имя, телефон, адрес и что именно нужно: замер, консультация или и то и другое. Укажите удобное время для связи.");
     }
     if (payload.startsWith("service:other:")) {
       const parts = payload.split(":");
