@@ -169,17 +169,7 @@ async function showMainMenu(userId) {
 }
 
 async function showOtherCategories(userId) {
-  const buttons = [
-    [{ type: "callback", text: "Двери", payload: "category:doors" }],
-    [{ type: "callback", text: "Натяжные потолки", payload: "category:ceilings" }],
-    [{ type: "callback", text: "Сайдинг и утепление", payload: "category:siding" }],
-    [{ type: "callback", text: "Заборы", payload: "category:fences" }],
-    [{ type: "callback", text: "Кондиционеры", payload: "category:ac" }],
-    [{ type: "callback", text: "Межкомнатные перегородки", payload: "category:partitions" }],
-    [{ type: "callback", text: "Сопутствующие услуги", payload: "category:extras" }],
-    [{ type: "callback", text: "← В главное меню", payload: "menu:home" }]
-  ];
-  await sendBotMessage(userId, "Другие услуги\n\nВыберите категорию:", buttons);
+  await showMainMenu(userId);
 }
 
 async function showCategoryServices(userId, categoryId) {
@@ -190,7 +180,7 @@ async function showCategoryServices(userId, categoryId) {
     text: service,
     payload: "service:other:" + categoryId + ":" + index
   }]);
-  buttons.push([{ type: "callback", text: "← К категориям", payload: "menu:other" }]);
+  buttons.push([{ type: "callback", text: "← На главную", payload: "menu:home" }]);
   await sendBotMessage(userId, category.title + "\n\nВыберите нужную услугу:", buttons);
 }
 
