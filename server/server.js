@@ -143,4 +143,33 @@ app.post("/api/requests", requestLimiter, async (req, res) => {
 const port = Number(process.env.PORT || 10000);
 app.listen(port, "0.0.0.0", () => {
   console.log("Blik requests server listening on port " + port);
+  registerMaxWebhook();
 });
+
+async function registerMaxWebhook() {
+  const token = process.env.MAX_BOT_TOKEN;
+  const secret = process.env.MAX_WEBHOOK_SECRET;
+  if (!token || !secret) {
+    console.log("MAX webhook registration skipped: MAX_BOT_TOKEN or MAX_WEBHOOK_SECRET is missing");
+    return;
+  }
+  try {
+    const response = await fetch("https://platform-api2.max.ru/subscriptions", {
+      method: "POST",
+      headers: {
+        "Authorization": token,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        url: "https://blik-requests-api.onrender.com/webhook",
+        update_types: ["message_created", "bot_added"],
+        secret
+      }),
+      signal: AbortSignal.timeout(15000)
+    });
+    const result = await response.text();
+    console.log("MAX webhook registration:", response.status, result.slice(0, 500));
+  } catch (error) {
+    console.error("MAX webhook registration failed:", String(error));
+  }
+}
