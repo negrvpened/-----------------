@@ -349,10 +349,8 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
      <a href="tel:+78446327632">8 (84463) 2-76-32</a>
     </div>
     <div class="msgs">
-     <a href="#" id="maxbtn">MAX</a>
-     <a href="sms:+79610643939">SMS</a>
+     <a href="https://max.ru/id343701521709_bot" target="_blank" rel="noopener">MAX бот</a>
     </div>
-    <p class="note hidden" id="maxhint">Номер 8-961-064-39-39 скопирован. Откройте MAX, нажмите «+» и «Найти по номеру», вставьте номер и напишите нам.</p>
     <h3 style="margin:26px 0 12px">Наши адреса</h3>
     <div class="addr"><span>г. Михайловка, ул. Б. Хмельницкого, 1</span><a target="_blank" rel="noopener" href="https://yandex.ru/maps/?text=Михайловка, ул. Б. Хмельницкого, 1">Как доехать</a></div>
     <div class="addr"><span>р.п. Даниловка, ул. Центральная, 20</span><a target="_blank" rel="noopener" href="https://yandex.ru/maps/?text=Даниловка, ул. Центральная, 20">Как доехать</a></div>
@@ -557,13 +555,6 @@ function calc(){
 ct.addEventListener('change',drawCalc); drawCalc();
 document.getElementById('cgo').addEventListener('click',()=>{
   document.getElementById('fmsg').value='Хочу заказать расчёт. Предварительно в калькуляторе: '+csum.textContent+' ('+ct.options[ct.selectedIndex].text+')';
-});
-
-/* ===== MAX: копируем номер ===== */
-document.getElementById('maxbtn').addEventListener('click',e=>{
-  e.preventDefault();
-  try{navigator.clipboard.writeText('89610643939')}catch(err){}
-  document.getElementById('maxhint').classList.remove('hidden');
 });
 
 /* ===== форма: отправка заявки на сервер, затем в MAX и на почту ===== */
