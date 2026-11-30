@@ -130,7 +130,6 @@ const SERVICE_CATEGORIES = {
 
 const MAIN_BUTTONS = [
   [{ type: "callback", text: "Окна ПВХ", payload: "category:windows" }],
-  [{ type: "link", text: "Рассчитать стоимость окон ПВХ", url: "https://online.teplowin.ru:843/" }],
   [{ type: "callback", text: "Жалюзи и рулонные шторы", payload: "category:blinds" }],
   [{ type: "callback", text: "Двери", payload: "category:doors" }],
   [{ type: "callback", text: "Натяжные потолки", payload: "category:ceilings" }],
