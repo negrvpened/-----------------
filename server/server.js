@@ -2,7 +2,9 @@ import express from "express";
 import helmet from "helmet";
 import rateLimit from "express-rate-limit";
 import nodemailer from "nodemailer";
+import pg from "pg";
 
+const { Pool } = pg;
 const app = express();
 app.disable("x-powered-by");
 app.use(helmet({ crossOriginResourcePolicy: { policy: "cross-origin" } }));
@@ -34,10 +36,78 @@ const requestLimiter = rateLimit({
   message: { error: "Слишком много заявок. Попробуйте позже." }
 });
 
-app.get("/health", (_req, res) => res.json({ ok: true, service: "blik-requests" }));
+const pool = process.env.DATABASE_URL
+  ? new Pool({
+      connectionString: process.env.DATABASE_URL,
+      ssl: { rejectUnauthorized: false },
+      max: 5,
+      idleTimeoutMillis: 30000,
+      connectionTimeoutMillis: 10000
+    })
+  : null;
+
+let databaseStatus = pool ? "connecting" : "not_configured";
+
+async function initializeDatabase() {
+  if (!pool) {
+    console.log("DATABASE_URL is missing: database storage is disabled");
+    return;
+  }
+  try {
+    await pool.query(`
+      CREATE TABLE IF NOT EXISTS website_requests (
+        id BIGSERIAL PRIMARY KEY,
+        name TEXT NOT NULL,
+        phone TEXT NOT NULL,
+        service TEXT NOT NULL,
+        address TEXT NOT NULL,
+        comment TEXT NOT NULL DEFAULT '',
+        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+      )
+    `);
+    await pool.query(`
+      CREATE TABLE IF NOT EXISTS max_messages (
+        id BIGSERIAL PRIMARY KEY,
+        chat_id TEXT,
+        user_id TEXT,
+        update_type TEXT,
+        message_text TEXT NOT NULL DEFAULT '',
+        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+      )
+    `);
+    await pool.query("CREATE INDEX IF NOT EXISTS max_messages_chat_created_idx ON max_messages (chat_id, created_at)");
+    databaseStatus = "ready";
+    console.log("Neon PostgreSQL connected; tables are ready");
+  } catch (error) {
+    databaseStatus = "error";
+    console.error("Neon database initialization failed:", String(error));
+  }
+}
+
+async function saveWebsiteRequest(data) {
+  if (!pool || databaseStatus !== "ready") return;
+  await pool.query(
+    "INSERT INTO website_requests (name, phone, service, address, comment) VALUES ($1, $2, $3, $4, $5)",
+    [data.name, data.phone, data.service, data.address, data.comment]
+  );
+}
+
+async function saveMaxMessage({ chatId, userId, updateType, messageText }) {
+  if (!pool || databaseStatus !== "ready") return;
+  await pool.query(
+    "INSERT INTO max_messages (chat_id, user_id, update_type, message_text) VALUES ($1, $2, $3, $4)",
+    [chatId, userId, updateType, messageText]
+  );
+}
+
+app.get("/health", (_req, res) => res.json({
+  ok: true,
+  service: "blik-requests",
+  database: databaseStatus
+}));
 
 // MAX sends chat events here. Keep the webhook secret in Render Environment.
-app.post("/webhook", (req, res) => {
+app.post("/webhook", async (req, res) => {
   const expected = process.env.MAX_WEBHOOK_SECRET;
   const received = req.get("X-Max-Bot-Api-Secret");
   if (!expected || received !== expected) {
@@ -46,13 +116,30 @@ app.post("/webhook", (req, res) => {
   const update = req.body || {};
   const message = update.message || {};
   const recipient = message.recipient || {};
+  const sender = message.sender || {};
+  const chatId = recipient.chat_id || update.chat_id || null;
+  const userId = sender.user_id || sender.id || null;
+  const messageText = typeof message.body?.text === "string"
+    ? message.body.text
+    : typeof message.text === "string" ? message.text : "";
 
   console.log("MAX_UPDATE", JSON.stringify({
     update_type: update.update_type,
-    chat_id: recipient.chat_id || update.chat_id || null,
+    chat_id: chatId,
     chat_type: recipient.chat_type || null,
     timestamp: update.timestamp
   }));
+
+  try {
+    await saveMaxMessage({
+      chatId: chatId == null ? null : String(chatId),
+      userId: userId == null ? null : String(userId),
+      updateType: update.update_type || null,
+      messageText: messageText.slice(0, 4000)
+    });
+  } catch (error) {
+    console.error("Could not save MAX message to Neon:", String(error));
+  }
   return res.sendStatus(200);
 });
 
@@ -72,6 +159,13 @@ app.post("/api/requests", requestLimiter, async (req, res) => {
   }
   if (!/[0-9+()\\-\\s]{6,40}/.test(data.phone)) {
     return res.status(400).json({ error: "Проверьте номер телефона." });
+  }
+
+  try {
+    await saveWebsiteRequest(data);
+  } catch (error) {
+    // Database failure must not block delivery of an otherwise valid customer request.
+    console.error("Could not save website request to Neon:", String(error));
   }
 
   const lines = [
@@ -144,8 +238,9 @@ app.post("/api/requests", requestLimiter, async (req, res) => {
 });
 
 const port = Number(process.env.PORT || 10000);
-app.listen(port, "0.0.0.0", () => {
+app.listen(port, "0.0.0.0", async () => {
   console.log("Blik requests server listening on port " + port);
+  await initializeDatabase();
   registerMaxWebhook();
 });
 
