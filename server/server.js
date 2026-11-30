@@ -116,23 +116,29 @@ async function saveMaxMessage({ chatId, userId, updateType, messageText }) {
   );
 }
 
-const OTHER_CATEGORIES = {
+const SERVICE_CATEGORIES = {
+  windows: { title: "Ремонт окон ПВХ", services: ["Замена уплотнителей", "Регулировка окон", "Ремонт или замена фурнитуры", "Замена ручек и замков", "Устранение продувания", "Ремонт москитных сеток", "Замена стеклопакета", "Отделка откосов"] },
+  blinds: { title: "Жалюзи и рулонные шторы", services: ["Горизонтальные жалюзи", "Вертикальные жалюзи", "Рулонные шторы", "Рулонные шторы «День-ночь»", "Замер и подбор", "Изготовление и установка"] },
   doors: { title: "Двери", services: ["Металлические двери", "Межкомнатные двери", "Двери с терморазрывом"] },
   ceilings: { title: "Натяжные потолки", services: ["Классические потолки", "Световые линии", "Резные потолки", "Трековое освещение", "Многоуровневые потолки", "Фотопечать"] },
   siding: { title: "Сайдинг и утепление", services: ["Обшивка домов сайдингом", "Утепление фасадов", "Отделка дома под ключ"] },
   fences: { title: "Заборы", services: ["Забор из профлиста", "Изготовление забора", "Установка забора под ключ"] },
   ac: { title: "Кондиционеры", services: ["Продажа сплит-систем", "Монтаж кондиционера", "Чистка кондиционера", "Ремонт кондиционера", "Заправка кондиционера"] },
   partitions: { title: "Межкомнатные перегородки", services: ["Подбор перегородок", "Расчёт стоимости и заказ"] },
-  extras: { title: "Сопутствующие услуги", services: ["Рольставни", "Москитные сетки", "Откосы", "Жалюзи и шторы"] }
+  extras: { title: "Другие услуги", services: ["Рольставни", "Москитные сетки", "Отделка откосов", "Замер и консультация"] }
 };
 
-const MAIN_BUTTONS = [[
-  { type: "callback", text: "Ремонт окон ПВХ", payload: "menu:windows" }
-], [
-  { type: "callback", text: "Жалюзи и рулонные шторы", payload: "menu:blinds" }
-], [
-  { type: "callback", text: "Другие услуги", payload: "menu:other" }
-]];
+const MAIN_BUTTONS = [
+  [{ type: "callback", text: "Ремонт окон ПВХ", payload: "category:windows" }],
+  [{ type: "callback", text: "Жалюзи и рулонные шторы", payload: "category:blinds" }],
+  [{ type: "callback", text: "Двери", payload: "category:doors" }],
+  [{ type: "callback", text: "Натяжные потолки", payload: "category:ceilings" }],
+  [{ type: "callback", text: "Сайдинг и утепление", payload: "category:siding" }],
+  [{ type: "callback", text: "Заборы", payload: "category:fences" }],
+  [{ type: "callback", text: "Кондиционеры", payload: "category:ac" }],
+  [{ type: "callback", text: "Межкомнатные перегородки", payload: "category:partitions" }],
+  [{ type: "callback", text: "Другие услуги", payload: "category:extras" }]
+];
 
 async function sendBotMessage(userId, messageText, buttons) {
   const token = process.env.MAX_BOT_TOKEN;
@@ -177,7 +183,7 @@ async function showOtherCategories(userId) {
 }
 
 async function showCategoryServices(userId, categoryId) {
-  const category = OTHER_CATEGORIES[categoryId];
+  const category = SERVICE_CATEGORIES[categoryId];
   if (!category) return showOtherCategories(userId);
   const buttons = category.services.map((service, index) => [{
     type: "callback",
@@ -247,7 +253,7 @@ async function handleMaxUpdate(update) {
     const payload = String(callback.payload || "");
     if (!userId) return;
     if (payload === "menu:home") return showMainMenu(userId);
-    if (payload === "menu:other") return showOtherCategories(userId);
+    if (payload === "menu:other") return showMainMenu(userId);
     if (payload === "menu:windows") {
       return sendBotMessage(userId, "Ремонт окон ПВХ\n\nНапишите, что требуется: замена уплотнителя, регулировка, ремонт фурнитуры, ручки и замки, устранение продувания, москитная сетка, стеклопакет или откосы.\n\nОпишите задачу следующим сообщением.");
     }
@@ -259,7 +265,7 @@ async function handleMaxUpdate(update) {
     }
     if (payload.startsWith("service:other:")) {
       const parts = payload.split(":");
-      const category = OTHER_CATEGORIES[parts[2]];
+      const category = SERVICE_CATEGORIES[parts[2]];
       const service = category?.services[Number(parts[3])];
       if (!service) return showOtherCategories(userId);
       if (pool && databaseStatus === "ready") {
