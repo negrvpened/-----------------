@@ -44,10 +44,13 @@ app.post("/webhook", (req, res) => {
     return res.sendStatus(401);
   }
   const update = req.body || {};
+  const message = update.message || {};
+  const recipient = message.recipient || {};
+
   console.log("MAX_UPDATE", JSON.stringify({
     update_type: update.update_type,
-    chat_id: update.chat_id,
-    is_channel: update.is_channel,
+    chat_id: recipient.chat_id || update.chat_id || null,
+    chat_type: recipient.chat_type || null,
     timestamp: update.timestamp
   }));
   return res.sendStatus(200);
