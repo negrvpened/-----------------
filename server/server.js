@@ -170,6 +170,6 @@ async function registerMaxWebhook() {
     const result = await response.text();
     console.log("MAX webhook registration:", response.status, result.slice(0, 500));
   } catch (error) {
-    console.error("MAX webhook registration failed:", String(error));
+    console.error("MAX webhook registration failed:", String(error), "cause:", error?.cause?.code || "", error?.cause?.message || "");
   }
 }
