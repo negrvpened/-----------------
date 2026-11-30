@@ -36,6 +36,23 @@ const requestLimiter = rateLimit({
 
 app.get("/health", (_req, res) => res.json({ ok: true, service: "blik-requests" }));
 
+// MAX sends chat events here. Keep the webhook secret in Render Environment.
+app.post("/webhook", (req, res) => {
+  const expected = process.env.MAX_WEBHOOK_SECRET;
+  const received = req.get("X-Max-Bot-Api-Secret");
+  if (!expected || received !== expected) {
+    return res.sendStatus(401);
+  }
+  const update = req.body || {};
+  console.log("MAX_UPDATE", JSON.stringify({
+    update_type: update.update_type,
+    chat_id: update.chat_id,
+    is_channel: update.is_channel,
+    timestamp: update.timestamp
+  }));
+  return res.sendStatus(200);
+});
+
 app.post("/api/requests", requestLimiter, async (req, res) => {
   const { name, phone, service, address, comment = "" } = req.body || {};
   const clean = (value, max) => typeof value === "string" ? value.trim().slice(0, max) : "";
