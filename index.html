@@ -290,7 +290,6 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
    <div>
     <label for="ctype">Что считаем?</label>
     <select id="ctype">
-     <option value="okno">Пластиковые окна</option>
      <option value="dver">Двери</option>
      <option value="potolok">Натяжной потолок</option>
      <option value="sayding">Отделка сайдингом</option>
@@ -515,14 +514,6 @@ const cf=document.getElementById('cfields'), ct=document.getElementById('ctype')
 function num(id){return Math.max(0,parseFloat(document.getElementById(id).value)||0)}
 function drawCalc(){
   const t=ct.value; let h='';
-  if(t==='okno'){
-    h=`<label>Окно 1300×1400 (11 700 ₽)</label><input id="n1" type="number" min="0" value="1">
-    <label>Окно 2000×1400 (16 100 ₽)</label><input id="n2" type="number" min="0" value="0">
-    <label>Окно 700×1200 открывающееся (7 200 ₽)</label><input id="n3" type="number" min="0" value="0">
-    <label>Окно 700×1200 глухое (4 000 ₽)</label><input id="n4" type="number" min="0" value="0">
-    <label>Балконная дверь 860×2050 (20 000 ₽)</label><input id="n5" type="number" min="0" value="0">
-    `;
-  }
   if(t==='dver'){
     const opt=a=>a.map((x,i)=>`<option value="${x.p||0}">${x.n.replace(/</g,'&lt;')}${x.p?' — '+R(x.p):' — цена по запросу'}</option>`).join('');
     h=`<label>Металлические двери</label><select id="dm"><option value="0">Не нужна</option>${opt(D.metal)}</select>
@@ -539,10 +530,6 @@ function drawCalc(){
 }
 function calc(){
   const t=ct.value; let s=0,hint='';
-  if(t==='okno'){
-    [11700,16100,7200,4000,20000].forEach((p,i)=>{s+=num('n'+(i+1))*p});
-    hint='Монтаж не включён: его стоимость уточняйте у менеджеров. Подоконник и отлив не входят. Москитная сетка в подарок.';
-  }
   if(t==='dver'){
     s=(+document.getElementById('dm').value)*num('dmn')+(+document.getElementById('di').value)*num('din');
     hint='Цена за дверное полотно. Установку, коробку и наличники уточняйте у менеджеров.';
