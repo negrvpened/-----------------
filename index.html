@@ -168,6 +168,21 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
   section{padding:52px 0}
 }
 
+/* согласие, мобильная панель */
+.agree{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:13px;color:var(--muted)}
+.agree input{width:auto;margin-top:3px;flex:none}
+.agree a{color:var(--red);text-decoration:underline}
+.hours{color:var(--muted);font-size:14px;margin-top:6px}
+.bar{display:none}
+@media(max-width:860px){
+  .bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:45;background:rgba(15,15,16,.97);border-top:1px solid var(--line);padding:8px 10px;gap:8px}
+  .bar a{flex:1;text-align:center;padding:11px 6px;border-radius:8px;font-weight:600;font-size:14px;background:var(--card);border:1px solid var(--line)}
+  .bar a.main{background:var(--red);border-color:var(--red);color:#fff}
+  .fab{bottom:74px}
+  .fab .call,.fab .max{display:none}
+  body{padding-bottom:64px}
+}
+
 /* наши работы */
 .works{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
 .work{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;transition:.25s}
@@ -343,6 +358,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
   <div class="contacts">
    <div class="reveal">
     <div class="phones" id="cphones"></div>
+    <p class="hours" id="chours"></p>
     <div class="msgs" id="cmsgs"></div>
     <h3 style="margin:26px 0 12px">Наши адреса</h3>
     <div id="caddrs"></div>
@@ -359,8 +375,11 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
     <select id="fserv"></select>
     <label for="faddr">Адрес замера</label>
     <input id="faddr" required placeholder="Город, улица, дом, квартира">
+    <label for="ftime">Когда удобно принять звонок?</label>
+    <select id="ftime"><option value="">В любое время</option><option>Утром (до 12:00)</option><option>Днём (12:00–17:00)</option><option>Вечером (после 17:00)</option></select>
     <label for="fmsg">Комментарий</label>
     <textarea id="fmsg" rows="3" placeholder="Размеры, пожелания"></textarea>
+    <label class="agree"><input type="checkbox" id="fagree" required><span>Я согласен(на) на обработку моих персональных данных в соответствии с <a href="policy.html" target="_blank" rel="noopener">политикой конфиденциальности</a></span></label>
     <button class="btn" id="submitRequest" type="submit">Отправить заявку</button>
     <a class="btn ghost js-tel" id="fcall" href="tel:+79610643939" style="width:100%;text-align:center;margin-top:10px">Позвонить</a>
     <p class="msg-ok hidden" id="ok" role="status" aria-live="polite"></p>
@@ -371,12 +390,18 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
 </main>
 
 <footer>
- <div class="wrap" id="foot"></div>
+ <div class="wrap"><div id="foot"></div><p><a href="policy.html" style="text-decoration:underline">Политика конфиденциальности</a></p></div>
 </footer>
 
 <div class="fab">
  <button class="up" id="up" aria-label="Наверх">↑</button>
- <a class="js-tel" href="tel:+79610643939" aria-label="Позвонить">📞</a>
+ <a class="max hidden" id="fabmax" href="#" target="_blank" rel="noopener" aria-label="Написать в MAX" style="font-size:15px;font-weight:700">MAX</a>
+ <a class="js-tel call" href="tel:+79610643939" aria-label="Позвонить">📞</a>
+</div>
+<div class="bar">
+ <a class="js-tel" href="tel:+79610643939">Позвонить</a>
+ <a id="barmax" class="hidden" href="#" target="_blank" rel="noopener">Написать в MAX</a>
+ <a class="main" href="#contacts">Заявка</a>
 </div>
 
 <script src="content.js"></script>
@@ -413,6 +438,8 @@ S.contacts.addresses.forEach(a=>$('caddrs').appendChild(mk('div','addr','<span>'
 $('cregion').textContent=S.contacts.region;
 const a0=S.contacts.addresses[0];
 if(a0) $('cmap').src='https://yandex.ru/map-widget/v1/?text='+encodeURIComponent(a0.map||a0.text)+'&z=15'; else $('cmap').remove();
+if(S.contacts.hours) $('chours').textContent='Режим работы: '+S.contacts.hours; else $('chours').remove();
+if(S.contacts.max){['fabmax','barmax'].forEach(id=>{const a=$(id);a.href=S.contacts.max;a.classList.remove('hidden')})}
 S.contacts.footer.forEach(t=>$('foot').appendChild(mk('p','',esc(t))));
 S.formServices.forEach(t=>{const o=document.createElement('option');o.textContent=t;$('fserv').appendChild(o)});
 
@@ -551,6 +578,20 @@ $('cgo').addEventListener('click',()=>{
   $('fmsg').value='Хочу заказать расчёт. Предварительно в калькуляторе: '+csum.textContent+' ('+ct.options[ct.selectedIndex].text+')';
 });
 
+/* ===== маска телефона ===== */
+$('fphone').addEventListener('input',e=>{
+  let d=e.target.value.replace(/\D/g,'');
+  if(!d){e.target.value='';return}
+  if(d[0]==='8'||d[0]==='9') d='7'+(d[0]==='9'?d:d.slice(1));
+  d=d.slice(0,11);
+  let o='+7';
+  if(d.length>1) o+=' ('+d.slice(1,4);
+  if(d.length>=5) o+=') '+d.slice(4,7);
+  if(d.length>=8) o+='-'+d.slice(7,9);
+  if(d.length>=10) o+='-'+d.slice(9,11);
+  e.target.value=o;
+});
+
 /* ===== форма: отправка заявки на сервер, затем в MAX и на почту ===== */
 const API='https://blik-requests-api.onrender.com';
 // Бесплатный сервер Render засыпает. Будим его заранее, когда человек начинает заполнять форму.
@@ -566,7 +607,7 @@ $('form').addEventListener('submit', async e => {
     phone: $('fphone').value.trim(),
     service: $('fserv').value,
     address: $('faddr').value.trim(),
-    comment: $('fmsg').value.trim()
+    comment: ($('ftime').value?'Удобное время звонка: '+$('ftime').value+'. ':'')+$('fmsg').value.trim()
   };
   notice.classList.add('hidden');
   notice.classList.remove('msg-error');

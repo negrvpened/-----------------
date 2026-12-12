@@ -380,6 +380,7 @@ const SECTIONS = [
   { id: 'contacts', name: 'Контакты', hint: 'Телефоны, адреса, ссылка на MAX и подвал сайта. Первый телефон показывается в шапке и на кнопке «Позвонить».', render: () => [
     box(field(SITE.contacts, { k: 'phones', type: 'list', label: 'Телефоны', addText: 'Добавить телефон', summary: p => p.label, make: () => ({ label: '', tel: '' }),
       item: [{ k: 'label', label: 'Номер, как он будет написан на сайте', ph: '8-961-064-39-39', onInput: p => p.tel = toTel(p.label) }] })),
+    box(field(SITE.contacts, { k: 'hours', label: 'Режим работы', ph: 'Пн–Сб 9:00–18:00, вс — выходной', hint: 'Оставьте пустым, чтобы не показывать.' })),
     box(field(SITE.contacts, { k: 'max', label: 'Ссылка на MAX бота', hint: 'Оставьте пустым, чтобы убрать кнопку.' })),
     box(field(SITE.contacts, { k: 'addresses', type: 'list', label: 'Адреса', addText: 'Добавить адрес', summary: a => a.text, make: () => ({ text: '', map: '' }),
       item: [{ k: 'text', label: 'Адрес на сайте' }, { k: 'map', label: 'Что искать на Яндекс Картах', hint: 'По первому адресу показывается карта.' }] })),
