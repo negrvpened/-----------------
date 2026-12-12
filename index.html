@@ -167,6 +167,18 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
   .promo,.calc,.contacts{grid-template-columns:1fr}
   section{padding:52px 0}
 }
+
+/* наши работы */
+.works{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.work{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;transition:.25s}
+.work:hover{border-color:var(--red);transform:translateY(-4px)}
+.work img{display:block;width:100%;height:220px;object-fit:cover}
+.work p{padding:10px 14px;font-size:14px;color:#d5d6da}
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:100;display:none;align-items:center;justify-content:center;flex-direction:column;padding:16px;gap:10px}
+.lightbox.open{display:flex}
+.lightbox img{max-width:100%;max-height:84vh;border-radius:8px}
+.lightbox p{color:#ddd;text-align:center}
+.lightbox .mx{color:#fff;position:fixed}
 </style>
 </head>
 <body>
@@ -178,13 +190,14 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
    <a href="#services">Услуги</a>
    <a href="#prices">Цены</a>
    <a href="#doors">Двери</a>
+   <a href="#works" id="navworks">Наши работы</a>
    <a href="#calc">Калькулятор</a>
    <a href="#installment">Рассрочка</a>
    <a href="#reviews">Отзывы</a>
    <a href="#faq">Вопросы</a>
    <a href="#contacts">Контакты</a>
   </nav>
-  <a class="hphone" href="tel:+79610643939">8-961-064-39-39</a>
+  <a class="hphone" id="hphone" href="tel:+79610643939">8-961-064-39-39</a>
   <button class="burger" id="burger" aria-label="Меню">☰</button>
  </div>
 </header>
@@ -192,19 +205,14 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
 <main id="top">
 <section class="hero">
  <div class="wrap">
-  <h1>Комфорт и уют вашего дома — наша работа</h1>
-  <p>Окна, двери, ремонт окон ПВХ, жалюзи, потолки и отделка домов. Помогаем подобрать решение, делаем замер и аккуратно устанавливаем.</p>
+  <h1 id="htitle"></h1>
+  <p id="htext"></p>
   <div class="btns">
    <a class="btn" href="#contacts">Бесплатный замер</a>
-   <a class="btn ghost" href="tel:+79610643939">Позвонить</a>
+   <a class="btn ghost js-tel" href="tel:+79610643939">Позвонить</a>
    <a class="btn ghost" href="#services">Выбрать услугу</a>
   </div>
-  <div class="badges">
-   <div class="badge"><b>4.9 ★</b>рейтинг на Яндекс Картах</div>
-   <div class="badge"><b>46</b>отзывов клиентов</div>
-   <div class="badge"><b>0%</b>рассрочка без банков</div>
-   <div class="badge"><b>Работаем</b>по всей Волгоградской области и городу Волгоград</div>
-  </div>
+  <div class="badges" id="hbadges"></div>
  </div>
 </section>
 
@@ -212,16 +220,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
  <div class="wrap">
   <h2 class="reveal">Чем можем помочь</h2>
   <p class="sub reveal">От небольшого ремонта до обновления дома под ключ. Выберите нужное направление — подскажем по стоимости и срокам.</p>
-  <div class="grid">
-   <div class="card reveal"><div class="ic">🪟</div><h3>Ремонт окон ПВХ</h3><p>Регулировка створок, замена уплотнителей и фурнитуры, ручек и замков, устранение продувания, ремонт москитных сеток.</p><a class="go" href="#contacts">Заказать ремонт →</a></div>
-   <div class="card reveal"><div class="ic">☀️</div><h3>Жалюзи и рулонные шторы</h3><p>Изготовление по размерам, подбор ткани и системы, замер и установка. Вертикальные и горизонтальные жалюзи.</p><a class="go" href="#contacts">Заказать замер →</a></div>
-   <div class="card reveal"><div class="ic">🚪</div><h3>Входные и межкомнатные двери</h3><p>Металлические двери, модели с терморазрывом и межкомнатные двери. Большой выбор в каталоге.</p><a class="go" href="#doors">Открыть каталог →</a></div>
-   <div class="card reveal"><div class="ic">🏡</div><h3>Пластиковые окна</h3><p>Подбор и установка окон, балконных блоков и комплектующих. Москитная сетка в подарок.</p><a class="go" href="#prices" data-tab="okna">Смотреть цены →</a></div>
-   <div class="card reveal"><div class="ic">✨</div><h3>Натяжные потолки</h3><p>Классические и современные решения: световые линии, треки, многоуровневые потолки и фотопечать.</p><a class="go" href="#prices" data-tab="potolki">Смотреть цены →</a></div>
-   <div class="card reveal"><div class="ic">🏠</div><h3>Сайдинг и утепление</h3><p>Отделка и утепление фасадов под ключ, с материалами и работой.</p><a class="go" href="#prices" data-tab="sayding">Смотреть цены →</a></div>
-   <div class="card reveal"><div class="ic">🧱</div><h3>Заборы из профлиста</h3><p>Изготовление и монтаж заборов. Подберём высоту и комплектацию.</p><a class="go" href="#prices" data-tab="zabory">Смотреть цены →</a></div>
-   <div class="card reveal"><div class="ic">❄️</div><h3>Кондиционеры</h3><p>Продажа сплит-систем, монтаж, чистка, ремонт и заправка.</p><a class="go" href="#prices" data-tab="split">Смотреть цены →</a></div>
-  </div>
+  <div class="grid" id="svc"></div>
  </div>
 </section>
 
@@ -229,14 +228,14 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
  <div class="wrap">
   <div class="promo reveal">
    <div>
-    <h2>Рассрочка без банков и процентов</h2>
-    <p>Покупайте окна, двери и потолки сейчас, а платите частями. Никаких банков и переплат.</p>
-    <p style="margin-top:12px"><small>Подробности и сроки акции уточняйте у менеджеров салона.</small></p>
+    <h2 id="itTitle"></h2>
+    <p id="itText"></p>
+    <p style="margin-top:12px"><small id="itSmall"></small></p>
    </div>
    <div class="or">
     <div>или</div>
-    <b>скидка 10%</b>
-    <div style="margin-top:8px">при оплате сразу</div>
+    <b id="itBig"></b>
+    <div style="margin-top:8px" id="itBigNote"></div>
    </div>
   </div>
  </div>
@@ -245,7 +244,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
 <section id="prices">
  <div class="wrap">
   <h2 class="reveal">Цены</h2>
-  <p class="sub reveal">Цены указаны с максимальной скидкой. Точную стоимость назовёт менеджер после замера.</p>
+  <p class="sub reveal" id="pintro"></p>
   <div class="tabs" id="tabs"></div>
   <div class="price-list" id="list"></div>
   <p class="note" id="tabnote"></p>
@@ -284,19 +283,28 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
  </div>
 </div>
 
-<section id="calc" style="background:var(--bg2)">
+<section id="works" class="hidden" style="background:var(--bg2)">
+ <div class="wrap">
+  <h2 class="reveal" id="wtitle"></h2>
+  <p class="sub reveal" id="wtext"></p>
+  <div class="works" id="wgrid"></div>
+ </div>
+</section>
+
+<div class="lightbox" id="lb">
+ <button class="mx" id="lbx" aria-label="Закрыть">×</button>
+ <img id="lbimg" alt="">
+ <p id="lbcap"></p>
+</div>
+
+<section id="calc">
  <div class="wrap">
   <h2 class="reveal">Калькулятор стоимости</h2>
   <p class="sub reveal">Примерный расчёт по ценам из нашего прайса. Окончательную цену назовёт менеджер.</p>
   <div class="calc reveal">
    <div>
     <label for="ctype">Что считаем?</label>
-    <select id="ctype">
-     <option value="dver">Двери</option>
-     <option value="potolok">Натяжной потолок</option>
-     <option value="sayding">Отделка сайдингом</option>
-     <option value="zabor">Забор из профлиста</option>
-    </select>
+    <select id="ctype"></select>
     <div id="cfields"></div>
    </div>
    <div class="result">
@@ -309,72 +317,52 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
  </div>
 </section>
 
-<section id="reviews">
+<section id="reviews" style="background:var(--bg2)">
  <div class="wrap">
   <h2 class="reveal">Отзывы клиентов</h2>
   <div class="rating reveal">
-   <div class="big">4.9</div>
-   <div><div class="stars">★★★★★</div><div style="color:var(--muted)">46 отзывов на Яндекс Картах</div></div>
+   <div class="big" id="rval"></div>
+   <div><div class="stars">★★★★★</div><div style="color:var(--muted)" id="rtext"></div></div>
   </div>
-  <div class="reviews">
-   <div class="rev reveal"><div class="who">Glow<span>26 июня</span></div><p>Заказал окна и двери в квартире на замену старых. Компания сработала быстро — замерщик приехал вовремя, монтажники сделали всё аккуратно и чисто. Никаких косяков замечено не было. Очень доволен результатом! Рекомендую!</p></div>
-   <div class="rev reveal"><div class="who">Лилия Боловинцева<span>14 мая</span></div><p>Решили заменить старые деревянные окна на новые пластиковые. Остались довольны выбором! Окна отлично держат тепло зимой и прохладу летом. Монтажники работали быстро и аккуратно, никаких претензий нет. Рекомендую!</p></div>
-   <div class="rev reveal"><div class="who">artem tarasov<span>7 июня</span></div><p>Изготовили отличные окна, установку провели оперативно. Теперь полный порядок в квартире. Будем обращаться ещё.</p></div>
-   <div class="rev reveal"><div class="who">Исламм Бос<span>5 мая</span></div><p>Перед покупкой сомневался, нужен ли пластик, ведь многие жалуются на запах и плохое проветривание. Оказалось зря переживал, окна действительно качественные, воздухообмен хороший, шума нет совсем. Сама установка прошла без происшествий, молодцы парни!</p></div>
-  </div>
+  <div class="reviews" id="revs"></div>
  </div>
 </section>
 
-<section id="faq" style="background:var(--bg2)">
+<section id="faq">
  <div class="wrap" style="max-width:820px">
   <h2 class="reveal">Вопросы и ответы</h2>
   <p class="sub reveal">То, что спрашивают чаще всего.</p>
-  <details><summary>Есть ли рассрочка?</summary><p>Да. Рассрочка без банков и процентов. Или скидка 10%. Подробности и сроки акции уточняйте у менеджеров салона.</p></details>
-  <details><summary>Что входит в цену окна?</summary><p>В подарок идёт москитная сетка. Подоконник и отлив в цену не входят. Стоимость монтажа уточняйте у менеджеров.</p></details>
-  <details><summary>Ваши цены окончательные?</summary><p>Цены в прайсе указаны с максимальной скидкой. Для точного расчёта менеджер сделает замер.</p></details>
-  <details><summary>Что входит в цену сайдинга?</summary><p>Цена указана под ключ: с материалами и работой.</p></details>
-  <details><summary>Монтаж кондиционера включён в цену?</summary><p>Нет. Цена сплит-системы указана без монтажа. Монтаж, чистку, ремонт и заправку мы делаем отдельно.</p></details>
-  <details><summary>Можно ли оплатить картой?</summary><p>Да, оплата картой принимается.</p></details>
-  <details><summary>Где вы находитесь?</summary><p>В Михайловке (ул. Б. Хмельницкого, 1), в Даниловке (ул. Центральная, 20) и в станице Кумылженской (павильон «Мир дверей»).</p></details>
+  <div id="faqlist"></div>
  </div>
 </section>
 
-<section id="contacts">
+<section id="contacts" style="background:var(--bg2)">
  <div class="wrap">
   <h2 class="reveal">Контакты</h2>
   <p class="sub reveal">Позвоните или напишите. Оставьте заявку, и мы перезвоним.</p>
   <div class="contacts">
    <div class="reveal">
-    <div class="phones">
-     <a href="tel:+79610643939">8-961-064-39-39</a>
-     <a href="tel:+78446327632">8 (84463) 2-76-32</a>
-    </div>
-    <div class="msgs">
-     <a href="https://max.ru/id343701521709_bot" target="_blank" rel="noopener">MAX бот</a>
-    </div>
+    <div class="phones" id="cphones"></div>
+    <div class="msgs" id="cmsgs"></div>
     <h3 style="margin:26px 0 12px">Наши адреса</h3>
-    <div class="addr"><span>г. Михайловка, ул. Б. Хмельницкого, 1</span><a target="_blank" rel="noopener" href="https://yandex.ru/maps/?text=Михайловка, ул. Б. Хмельницкого, 1">Как доехать</a></div>
-    <div class="addr"><span>р.п. Даниловка, ул. Центральная, 20</span><a target="_blank" rel="noopener" href="https://yandex.ru/maps/?text=Даниловка, ул. Центральная, 20">Как доехать</a></div>
-    <div class="addr"><span>ст. Кумылженская, павильон «Мир дверей»</span><a target="_blank" rel="noopener" href="https://yandex.ru/maps/?text=станица Кумылженская, Мир дверей">Как доехать</a></div>
-    <p class="note">Волгоградская область.</p>
-    <iframe title="Карта" style="width:100%;height:320px;border:0;border-radius:14px;margin-top:14px" loading="lazy" src="https://yandex.ru/map-widget/v1/?text=%D0%9C%D0%B8%D1%85%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%BA%D0%B0%2C%20%D1%83%D0%BB.%20%D0%91.%20%D0%A5%D0%BC%D0%B5%D0%BB%D1%8C%D0%BD%D0%B8%D1%86%D0%BA%D0%BE%D0%B3%D0%BE%2C%201&z=15"></iframe>
+    <div id="caddrs"></div>
+    <p class="note" id="cregion"></p>
+    <iframe id="cmap" title="Карта" style="width:100%;height:320px;border:0;border-radius:14px;margin-top:14px" loading="lazy"></iframe>
    </div>
    <form id="form" class="reveal">
     <h3>Оставить заявку</h3>
     <label for="fname">Ваше имя</label>
     <input id="fname" required placeholder="Как к вам обращаться">
     <label for="fphone">Телефон</label>
-    <input id="fphone" required inputmode="tel" placeholder="+7 ___ ___ __ __">
+    <input id="fphone" required type="tel" inputmode="tel" placeholder="+7 ___ ___ __ __">
     <label for="fserv">Что интересует?</label>
-    <select id="fserv">
-     <option>Окна</option><option>Двери</option><option>Потолки</option><option>Сайдинг и утепление</option><option>Забор</option><option>Кондиционер</option><option>Другое</option>
-    </select>
+    <select id="fserv"></select>
     <label for="faddr">Адрес замера</label>
     <input id="faddr" required placeholder="Город, улица, дом, квартира">
     <label for="fmsg">Комментарий</label>
     <textarea id="fmsg" rows="3" placeholder="Размеры, пожелания"></textarea>
     <button class="btn" id="submitRequest" type="submit">Отправить заявку</button>
-    <a class="btn ghost" href="tel:+79610643939" style="width:100%;text-align:center;margin-top:10px">Или позвонить: 8-961-064-39-39</a>
+    <a class="btn ghost js-tel" id="fcall" href="tel:+79610643939" style="width:100%;text-align:center;margin-top:10px">Позвонить</a>
     <p class="msg-ok hidden" id="ok" role="status" aria-live="polite"></p>
    </form>
   </div>
@@ -383,81 +371,98 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
 </main>
 
 <footer>
- <div class="wrap">
-  <p>© Компания «Блик», Михайловка, Волгоградская область</p>
-  <p>ИП Хивинцева Анастасия Валерьевна, ИНН 343701521709</p>
- </div>
+ <div class="wrap" id="foot"></div>
 </footer>
 
 <div class="fab">
  <button class="up" id="up" aria-label="Наверх">↑</button>
- <a href="tel:+79610643939" aria-label="Позвонить">📞</a>
+ <a class="js-tel" href="tel:+79610643939" aria-label="Позвонить">📞</a>
 </div>
 
+<script src="content.js"></script>
 <script src="doors-data.js"></script>
 <script>
-const R = n => n.toLocaleString('ru-RU') + ' ₽';
+const S = window.SITE;
+const R = n => Number(n||0).toLocaleString('ru-RU') + ' ₽';
+const $ = id => document.getElementById(id);
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mk = (tag, cls, html) => { const e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e; };
 
-/* ===== каталог по листовкам ===== */
-const CAT = {
- okna:{name:'Окна', note:'Москитная сетка в подарок. Стоимость монтажа уточняйте у менеджеров. В цену не включены подоконник и отлив.', items:[
-  {t:'Окно 1300×1400 мм',d:'Двустворчатое',p:11700},
-  {t:'Окно 2000×1400 мм',d:'Трёхстворчатое',p:16100},
-  {t:'Окно 700×1200 мм',d:'Открывается и откидывается',p:7200},
-  {t:'Окно 700×1200 мм',d:'Глухое',p:4000},
-  {t:'Балконная дверь 860×2050 мм',d:'Пластиковая',p:20000}]},
- potolki:{name:'Потолки', note:'Световые линии, резные потолки, трековое освещение, многоуровневые, криволинейная спайка, фотопечать.', items:[
-  {t:'Натяжной потолок 8 м²',d:'Готовая цена',p:6400},
-  {t:'Натяжной потолок 12 м²',d:'Готовая цена',p:9600},
-  {t:'Натяжной потолок 16 м²',d:'Готовая цена',p:12800}]},
- sayding:{name:'Сайдинг', note:'Цена указана под ключ: с материалами и работой.', items:[
-  {t:'Отделка сайдингом без утеплителя',d:'За 1 м²',p:2000,u:'за м²'},
-  {t:'Сайдинг с утеплителем 5 см',d:'За 1 м²',p:2500,u:'за м²'},
-  {t:'Сайдинг с утеплителем 10 см',d:'За 1 м²',p:3000,u:'за м²'}]},
- zabory:{name:'Заборы', note:'Забор из профлиста под ключ. Профиль окрашенный.', items:[
-  {t:'Забор высотой 1,5 м',d:'Профлист окрашенный',p:3300,u:'за пог. м'},
-  {t:'Забор высотой 1,7 м',d:'Профлист окрашенный',p:3700,u:'за пог. м'}]},
- split:{name:'Кондиционеры', note:'Цена указана без монтажа. Монтаж, чистка, ремонт и заправка — отдельно.', items:[
-  {t:'Сплит-система до 21 м²',d:'Без монтажа',p:15900},
-  {t:'Сплит-система до 27 м²',d:'Без монтажа',p:17900},
-  {t:'Сплит-система до 35 м²',d:'Без монтажа',p:22000}]},
- extra:{name:'Сопутствующие', note:'Цены на эти услуги узнавайте по телефону.', items:[], list:[
-  'Рольставни','Рольворота','Секционные гаражные ворота','Жалюзи вертикальные','Жалюзи горизонтальные','Рулонные шторы','Откосы пластиковые','Откосы металлические','Москитные сетки за 1 день','Москитные сетки «Антикошки»','Москитные сетки с фотопечатью','Межкомнатные перегородки','Утепление домов']}
-};
-const tabs=document.getElementById('tabs'), list=document.getElementById('list'), tabnote=document.getElementById('tabnote');
+/* ===== тексты из content.js ===== */
+const P0 = S.contacts.phones[0] || {label:'',tel:''};
+document.querySelectorAll('.js-tel').forEach(a=>a.href='tel:'+P0.tel);
+$('hphone').href='tel:'+P0.tel; $('hphone').textContent=P0.label;
+$('fcall').textContent='Или позвонить: '+P0.label;
+$('htitle').textContent=S.hero.title; $('htext').textContent=S.hero.text;
+S.hero.badges.forEach(b=>$('hbadges').appendChild(mk('div','badge','<b>'+esc(b.b)+'</b>'+esc(b.t))));
+S.services.forEach(s=>{
+  const tab = (s.link||'').startsWith('prices:') ? s.link.slice(7) : '';
+  const href = '#'+(tab ? 'prices' : (s.link||'contacts'));
+  $('svc').appendChild(mk('div','card reveal',
+    '<div class="ic">'+esc(s.icon)+'</div><h3>'+esc(s.title)+'</h3><p>'+esc(s.text)+'</p><a class="go" href="'+esc(href)+'"'+(tab?' data-tab="'+esc(tab)+'"':'')+'>'+esc(s.linkText)+'</a>'));
+});
+$('itTitle').textContent=S.installment.title; $('itText').textContent=S.installment.text;
+$('itSmall').textContent=S.installment.small; $('itBig').textContent=S.installment.big; $('itBigNote').textContent=S.installment.bigNote;
+$('pintro').textContent=S.prices.intro;
+$('rval').textContent=S.rating.value; $('rtext').textContent=S.rating.text;
+S.reviews.forEach(r=>$('revs').appendChild(mk('div','rev reveal','<div class="who">'+esc(r.name)+'<span>'+esc(r.date)+'</span></div><p>'+esc(r.text)+'</p>')));
+S.faq.forEach(f=>$('faqlist').appendChild(mk('details','','<summary>'+esc(f.q)+'</summary><p>'+esc(f.a)+'</p>')));
+S.contacts.phones.forEach(p=>$('cphones').appendChild(mk('a','',esc(p.label))).setAttribute('href','tel:'+p.tel));
+if(S.contacts.max){const a=mk('a','','MAX бот');a.href=S.contacts.max;a.target='_blank';a.rel='noopener';$('cmsgs').appendChild(a)}
+S.contacts.addresses.forEach(a=>$('caddrs').appendChild(mk('div','addr','<span>'+esc(a.text)+'</span><a target="_blank" rel="noopener" href="https://yandex.ru/maps/?text='+encodeURIComponent(a.map||a.text)+'">Как доехать</a>')));
+$('cregion').textContent=S.contacts.region;
+const a0=S.contacts.addresses[0];
+if(a0) $('cmap').src='https://yandex.ru/map-widget/v1/?text='+encodeURIComponent(a0.map||a0.text)+'&z=15'; else $('cmap').remove();
+S.contacts.footer.forEach(t=>$('foot').appendChild(mk('p','',esc(t))));
+S.formServices.forEach(t=>{const o=document.createElement('option');o.textContent=t;$('fserv').appendChild(o)});
+
+/* ===== наши работы ===== */
+const W=S.works||{items:[]};
+if(W.items.length){
+  $('works').classList.remove('hidden');
+  $('wtitle').textContent=W.title; $('wtext').textContent=W.text;
+  W.items.forEach(w=>{
+    const el=mk('div','work reveal','<img loading="lazy" alt="">'+(w.caption?'<p>'+esc(w.caption)+'</p>':''));
+    el.querySelector('img').src=w.f; el.querySelector('img').alt=w.caption||W.title;
+    el.onclick=()=>{$('lbimg').src=w.f;$('lbcap').textContent=w.caption||'';$('lb').classList.add('open')};
+    $('wgrid').appendChild(el);
+  });
+} else $('navworks').remove();
+const closeLb=()=>$('lb').classList.remove('open');
+$('lbx').onclick=closeLb; $('lb').addEventListener('click',e=>{if(e.target.id==='lb')closeLb()});
+
+/* ===== цены ===== */
+const CAT = {}; S.prices.tabs.forEach(t=>CAT[t.key]=t);
+const tabs=$('tabs'), list=$('list'), tabnote=$('tabnote');
 function show(key){
-  const c=CAT[key];
+  const c=CAT[key]; if(!c) return;
   [...tabs.children].forEach(b=>b.classList.toggle('on',b.dataset.k===key));
   list.innerHTML='';
   c.items.forEach(i=>{
-    const el=document.createElement('div');el.className='item';
-    el.innerHTML=`<div><h4>${i.t}${i.tag?`<span class="tag">${i.tag}</span>`:''}</h4><div class="d">${i.d}</div></div>
-    <div class="pr">${R(i.p)} <small>${i.u||''}</small></div><button>Заказать</button>`;
+    const el=mk('div','item',`<div><h4>${esc(i.t)}${i.tag?`<span class="tag">${esc(i.tag)}</span>`:''}</h4><div class="d">${esc(i.d)}</div></div>
+    <div class="pr">${i.p?R(i.p):'<small>Цену уточняйте</small>'} <small>${esc(i.u||'')}</small></div><button>Заказать</button>`);
     el.querySelector('button').onclick=()=>{
-      document.getElementById('fmsg').value='Хочу заказать: '+i.t+' ('+R(i.p)+')';
-      document.getElementById('contacts').scrollIntoView();
+      $('fmsg').value='Хочу заказать: '+i.t+(i.p?' ('+R(i.p)+')':'');
+      $('contacts').scrollIntoView();
     };
     list.appendChild(el);
   });
-  if(c.list){
-    const ex=document.createElement('div');ex.className='extra';ex.style.gridColumn='1/-1';
-    ex.innerHTML='<b>Что ещё мы делаем:</b><ul>'+c.list.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
+  if(c.list&&c.list.length){
+    const ex=mk('div','extra','<b>Что ещё мы делаем:</b><ul>'+c.list.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>');ex.style.gridColumn='1/-1';
     list.appendChild(ex);
   }
-  tabnote.textContent=c.note;
+  tabnote.textContent=c.note||'';
 }
-Object.entries(CAT).forEach(([k,c])=>{
-  const b=document.createElement('button');b.className='tab';b.textContent=c.name;b.dataset.k=k;
-  b.onclick=()=>show(k);tabs.appendChild(b);
+S.prices.tabs.forEach(c=>{
+  const b=mk('button','tab');b.textContent=c.name;b.dataset.k=c.key;
+  b.onclick=()=>show(c.key);tabs.appendChild(b);
 });
-show('okna');
+if(S.prices.tabs[0]) show(S.prices.tabs[0].key);
 document.querySelectorAll('[data-tab]').forEach(a=>a.addEventListener('click',()=>show(a.dataset.tab)));
 
 /* ===== каталог дверей ===== */
 const D = window.DOORS || {metal:[],inter:[]};
-const dgrid=document.getElementById('dgrid'), dchips=document.getElementById('dchips'),
-      dq=document.getElementById('dq'), dsort=document.getElementById('dsort'),
-      dmore=document.getElementById('dmore'), dnote=document.getElementById('dnote');
+const dgrid=$('dgrid'), dchips=$('dchips'), dq=$('dq'), dsort=$('dsort'), dmore=$('dmore'), dnote=$('dnote');
 let dKind='metal', dFilter='', dShown=24, dList=[];
 const CHIPS={
   metal:[['','Все'],['Металл + МДФ','Металл + МДФ'],['МДФ с двух сторон','МДФ с двух сторон'],['Металл','Металл'],['Терморазрыв','С терморазрывом'],['Противопожарные','Противопожарные']],
@@ -466,7 +471,7 @@ const CHIPS={
 function drawChips(){
   dchips.innerHTML='';
   CHIPS[dKind].forEach(([v,l])=>{
-    const b=document.createElement('button');b.className='chip'+(v===dFilter?' on':'');b.textContent=l;
+    const b=mk('button','chip'+(v===dFilter?' on':''));b.textContent=l;
     b.onclick=()=>{dFilter=v;dShown=24;drawChips();drawDoors()};dchips.appendChild(b);
   });
 }
@@ -476,10 +481,9 @@ function drawDoors(){
   if(dsort.value) dList=[...dList].sort((a,b)=>(dsort.value==='asc'?1:-1)*((a.p||9e9)-(b.p||9e9)));
   dgrid.innerHTML='';
   dList.slice(0,dShown).forEach(x=>{
-    const el=document.createElement('div');el.className='dcard';
-    el.innerHTML=`<div class="ph"><img loading="lazy" alt="" src="${x.f}"></div><div class="in"><h4></h4><div class="pr">${x.p?R(x.p):'<small>Цену уточняйте у менеджера</small>'}</div></div>`;
+    const el=mk('div','dcard',`<div class="ph"><img loading="lazy" alt=""></div><div class="in"><h4></h4><div class="pr">${x.p?R(x.p):'<small>Цену уточняйте у менеджера</small>'}</div></div>`);
     el.querySelector('h4').textContent=x.n;
-    el.querySelector('img').alt=x.n;
+    el.querySelector('img').src=x.f; el.querySelector('img').alt=x.n;
     el.onclick=()=>openDoor(x);
     dgrid.appendChild(el);
   });
@@ -488,18 +492,18 @@ function drawDoors(){
   dnote.textContent=dList.length+' шт. '+(dKind==='metal'?'Стоимость установки уточняйте у менеджеров.':'Цена указана за дверное полотно. Коробку и наличники уточняйте у менеджеров.');
 }
 function openDoor(x){
-  document.getElementById('mimg').src=x.f;document.getElementById('mimg').alt=x.n;
-  document.getElementById('mname').textContent=x.n;
-  document.getElementById('mprice').textContent=x.p?R(x.p):'Цену уточняйте у менеджера';
-  const ul=document.getElementById('mspecs');ul.innerHTML='';
+  $('mimg').src=x.f;$('mimg').alt=x.n;
+  $('mname').textContent=x.n;
+  $('mprice').textContent=x.p?R(x.p):'Цену уточняйте у менеджера';
+  const ul=$('mspecs');ul.innerHTML='';
   (x.s||[]).forEach(s=>{const li=document.createElement('li');li.textContent=s;ul.appendChild(li)});
-  document.getElementById('mbuy').onclick=()=>{document.getElementById('fmsg').value='Интересует дверь: '+x.n+(x.p?' ('+R(x.p)+')':'');document.getElementById('fserv').value='Двери';closeDoor()};
-  document.getElementById('modal').classList.add('open');
+  $('mbuy').onclick=()=>{$('fmsg').value='Интересует дверь: '+x.n+(x.p?' ('+R(x.p)+')':'');$('fserv').value='Двери';closeDoor()};
+  $('modal').classList.add('open');
 }
-function closeDoor(){document.getElementById('modal').classList.remove('open')}
-document.getElementById('mx').onclick=closeDoor;
-document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeDoor()});
-addEventListener('keydown',e=>{if(e.key==='Escape')closeDoor()});
+function closeDoor(){$('modal').classList.remove('open')}
+$('mx').onclick=closeDoor;
+$('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeDoor()});
+addEventListener('keydown',e=>{if(e.key==='Escape'){closeDoor();closeLb()}});
 document.querySelectorAll('#dtabs .tab').forEach(b=>b.onclick=()=>{
   dKind=b.dataset.k;dFilter='';dShown=24;
   document.querySelectorAll('#dtabs .tab').forEach(t=>t.classList.toggle('on',t===b));
@@ -510,80 +514,80 @@ dsort.addEventListener('change',drawDoors);
 dmore.onclick=()=>{dShown+=24;drawDoors()};
 drawChips();drawDoors();
 
-/* ===== калькулятор ===== */
-const cf=document.getElementById('cfields'), ct=document.getElementById('ctype'),
-      csum=document.getElementById('csum'), chint=document.getElementById('chint');
-function num(id){return Math.max(0,parseFloat(document.getElementById(id).value)||0)}
+/* ===== калькулятор (цены берутся из прайса) ===== */
+const cf=$('cfields'), ct=$('ctype'), csum=$('csum'), chint=$('chint');
+const perM2=+S.calc.ceilingPerM2||0;
+const optsFrom=key=>(CAT[key]?CAT[key].items:[]).filter(i=>i.p).map(i=>`<option value="${+i.p}">${esc(i.t)} (${R(i.p)} ${esc(i.u||'')})</option>`).join('');
+const CALC=[['dver','Двери',true],['potolok','Натяжной потолок',perM2>0],['sayding','Отделка сайдингом',!!optsFrom('sayding')],['zabor','Забор из профлиста',!!optsFrom('zabory')]];
+CALC.filter(c=>c[2]).forEach(([v,l])=>{const o=document.createElement('option');o.value=v;o.textContent=l;ct.appendChild(o)});
+function num(id){return Math.max(0,parseFloat($(id).value)||0)}
 function drawCalc(){
   const t=ct.value; let h='';
   if(t==='dver'){
-    const opt=a=>a.map((x,i)=>`<option value="${x.p||0}">${x.n.replace(/</g,'&lt;')}${x.p?' — '+R(x.p):' — цена по запросу'}</option>`).join('');
+    const opt=a=>a.map(x=>`<option value="${x.p||0}">${esc(x.n)}${x.p?' — '+R(x.p):' — цена по запросу'}</option>`).join('');
     h=`<label>Металлические двери</label><select id="dm"><option value="0">Не нужна</option>${opt(D.metal)}</select>
     <label>Сколько металлических</label><input id="dmn" type="number" min="0" value="1">
     <label>Межкомнатные двери</label><select id="di"><option value="0">Не нужна</option>${opt(D.inter)}</select>
     <label>Сколько межкомнатных</label><input id="din" type="number" min="0" value="1">`;
   }
   if(t==='potolok') h=`<label>Площадь потолка, м²</label><input id="a" type="number" min="0" value="12">`;
-  if(t==='sayding') h=`<label>Площадь стен, м²</label><input id="a" type="number" min="0" value="100">
-    <label>Вариант</label><select id="v"><option value="2000">Без утеплителя (2000 ₽/м²)</option><option value="2500">С утеплителем 5 см (2500 ₽/м²)</option><option value="3000">С утеплителем 10 см (3000 ₽/м²)</option></select>`;
-  if(t==='zabor') h=`<label>Длина забора, м</label><input id="a" type="number" min="0" value="30">
-    <label>Высота</label><select id="v"><option value="3300">1,5 м (3300 ₽/м)</option><option value="3700">1,7 м (3700 ₽/м)</option></select>`;
+  if(t==='sayding') h=`<label>Площадь стен, м²</label><input id="a" type="number" min="0" value="100"><label>Вариант</label><select id="v">${optsFrom('sayding')}</select>`;
+  if(t==='zabor') h=`<label>Длина забора, м</label><input id="a" type="number" min="0" value="30"><label>Высота</label><select id="v">${optsFrom('zabory')}</select>`;
   cf.innerHTML=h; cf.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',calc)); calc();
 }
 function calc(){
   const t=ct.value; let s=0,hint='';
   if(t==='dver'){
-    s=(+document.getElementById('dm').value)*num('dmn')+(+document.getElementById('di').value)*num('din');
+    s=(+$('dm').value)*num('dmn')+(+$('di').value)*num('din');
     hint='Цена за дверное полотно. Установку, коробку и наличники уточняйте у менеджеров.';
   }
-  if(t==='potolok'){s=num('a')*800;hint='Считаем по 800 ₽ за м². Это цена из прайса: 8 м² стоит 6400 ₽, 12 м² — 9600 ₽, 16 м² — 12 800 ₽. Для других размеров цену уточнит менеджер.'}
+  if(t==='potolok'){s=num('a')*perM2;hint='Считаем по '+R(perM2)+' за м². Для точной цены менеджер сделает замер.'}
   if(t==='sayding'){s=num('a')*num('v');hint='Цена под ключ: материалы и работа.'}
   if(t==='zabor'){s=num('a')*num('v');hint='Забор из окрашенного профлиста под ключ.'}
   csum.textContent=R(Math.round(s)); chint.textContent=hint;
 }
 ct.addEventListener('change',drawCalc); drawCalc();
-document.getElementById('cgo').addEventListener('click',()=>{
-  document.getElementById('fmsg').value='Хочу заказать расчёт. Предварительно в калькуляторе: '+csum.textContent+' ('+ct.options[ct.selectedIndex].text+')';
+$('cgo').addEventListener('click',()=>{
+  $('fmsg').value='Хочу заказать расчёт. Предварительно в калькуляторе: '+csum.textContent+' ('+ct.options[ct.selectedIndex].text+')';
 });
 
 /* ===== форма: отправка заявки на сервер, затем в MAX и на почту ===== */
-document.getElementById('form').addEventListener('submit', async e => {
+const API='https://blik-requests-api.onrender.com';
+// Бесплатный сервер Render засыпает. Будим его заранее, когда человек начинает заполнять форму.
+let woke=false;
+$('form').addEventListener('focusin',()=>{if(!woke){woke=true;fetch(API+'/health').catch(()=>{})}});
+$('form').addEventListener('submit', async e => {
   e.preventDefault();
-
   const form = e.currentTarget;
-  const submitButton = document.getElementById('submitRequest');
-  const notice = document.getElementById('ok');
+  const submitButton = $('submitRequest');
+  const notice = $('ok');
   const payload = {
-    name: document.getElementById('fname').value.trim(),
-    phone: document.getElementById('fphone').value.trim(),
-    service: document.getElementById('fserv').value,
-    address: document.getElementById('faddr').value.trim(),
-    comment: document.getElementById('fmsg').value.trim()
+    name: $('fname').value.trim(),
+    phone: $('fphone').value.trim(),
+    service: $('fserv').value,
+    address: $('faddr').value.trim(),
+    comment: $('fmsg').value.trim()
   };
-
   notice.classList.add('hidden');
   notice.classList.remove('msg-error');
   notice.textContent = '';
   submitButton.disabled = true;
   submitButton.textContent = 'Отправляем…';
-
   try {
-    const response = await fetch('https://blik-requests-api.onrender.com/api/requests', {
+    const response = await fetch(API+'/api/requests', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
     });
     const result = await response.json().catch(() => ({}));
-
     if (!response.ok || !result.ok) {
       throw new Error(result.error || 'Не удалось отправить заявку. Попробуйте ещё раз или позвоните нам.');
     }
-
     notice.textContent = 'Спасибо! Заявка отправлена. Мы скоро с вами свяжемся.';
     notice.classList.remove('hidden');
     form.reset();
   } catch (error) {
-    notice.textContent = error.message || 'Ошибка отправки. Проверьте подключение к интернету и попробуйте ещё раз.';
+    notice.textContent = (error && error.message && !/fetch/i.test(error.message)) ? error.message : 'Ошибка отправки. Проверьте интернет или позвоните нам: '+P0.label;
     notice.classList.add('msg-error');
     notice.classList.remove('hidden');
   } finally {
@@ -593,10 +597,10 @@ document.getElementById('form').addEventListener('submit', async e => {
 });
 
 /* ===== меню, кнопка вверх, появление ===== */
-const menu=document.getElementById('menu');
-document.getElementById('burger').onclick=()=>menu.classList.toggle('open');
+const menu=$('menu');
+$('burger').onclick=()=>menu.classList.toggle('open');
 menu.querySelectorAll('a').forEach(a=>a.onclick=()=>menu.classList.remove('open'));
-const up=document.getElementById('up');
+const up=$('up');
 up.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
 addEventListener('scroll',()=>up.classList.toggle('show',scrollY>500));
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.1});

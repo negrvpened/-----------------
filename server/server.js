@@ -263,7 +263,7 @@ async function handleMaxUpdate(update) {
         );
       }
       return sendBotMessage(userId,
-        "Вы выбрали: " + service + ".\\n\\nЧтобы оформить заявку, одним сообщением напишите ваше имя, телефон, адрес и что именно нужно: замер, консультация или и то и другое. Укажите удобное время для связи.");
+        "Вы выбрали: " + service + ".\n\nЧтобы оформить заявку, одним сообщением напишите ваше имя, телефон, адрес и что именно нужно: замер, консультация или и то и другое. Укажите удобное время для связи.");
     }
     if (payload.startsWith("service:other:")) {
       const parts = payload.split(":");
@@ -376,7 +376,9 @@ app.post("/api/requests", requestLimiter, async (req, res) => {
   if (!data.name || !data.phone || !data.address || !data.service) {
     return res.status(400).json({ error: "Заполните имя, телефон, услугу и адрес." });
   }
-  if (!/[0-9+()\\-\\s]{6,40}/.test(data.phone)) {
+  // Разрешаем пробелы, скобки и дефисы, но требуем от 10 до 15 цифр.
+  const phoneDigits = data.phone.replace(/\D/g, "");
+  if (!/^[0-9+()\-\s]+$/.test(data.phone) || phoneDigits.length < 10 || phoneDigits.length > 15) {
     return res.status(400).json({ error: "Проверьте номер телефона." });
   }
 
